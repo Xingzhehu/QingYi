@@ -1,0 +1,139 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="轻译" Style="{StaticResource Shell}" AllowsTransparency="True" Width="500" WindowStartupLocation="CenterScreen">
+  <Border Style="{StaticResource Sheet}">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,0.235">
+        <GradientStop Color="#EBF8F4" Offset="0"/><GradientStop Color="#FFFFFF" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <ScrollViewer x:Name="Page" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+        <Grid x:Name="Header" Background="Transparent" Height="103">
+          <Canvas x:Name="Waves" Width="266" Height="102" ClipToBounds="True" HorizontalAlignment="Right" IsHitTestVisible="False"/>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="28,5,0,0">
+            <Image Source="{StaticResource Mark}" Width="46" Height="46"/>
+            <StackPanel Margin="13,0,0,0">
+              <TextBlock Text="轻译" FontSize="23" FontWeight="Bold"/>
+              <TextBlock Text="Gemini 桌面翻译" Foreground="#50716F" FontSize="13" Margin="0,1,0,0"/>
+            </StackPanel>
+          </StackPanel>
+          <Button x:Name="Close" Style="{StaticResource Icon}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0" ToolTip="收起到系统托盘" AutomationProperties.Name="收起到系统托盘">
+            <Path Style="{StaticResource LineIcon}" Data="M5,5 L15,15 M15,5 L5,15"/>
+          </Button>
+        </Grid>
+        <StackPanel x:Name="MainPanel" Margin="28,0,28,24">
+          <Grid>
+            <TextBlock Text="Gemini API 密钥" FontWeight="DemiBold" VerticalAlignment="Center"/>
+            <Button x:Name="GetKey" HorizontalAlignment="Right" Style="{StaticResource Link}" Margin="0,0,-6,0" ToolTip="打开 Google AI Studio">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="获取密钥" VerticalAlignment="Center"/>
+                <Path Style="{StaticResource LineIcon}" Data="M6,14 L14,6 M7,6 H14 V13" Width="17"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+          <Border Style="{StaticResource Field}" Margin="0,6,0,0">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock x:Name="Hint" Text="粘贴 Google AI Studio 密钥" IsHitTestVisible="False" Margin="13,0,0,0" Foreground="#899997" VerticalAlignment="Center"/>
+              <PasswordBox x:Name="Key" BorderThickness="0" Background="Transparent" Padding="10,0" VerticalContentAlignment="Center"
+                PasswordChar="●" FontSize="12" MaxLength="512" Foreground="{StaticResource Ink}" SelectionBrush="#62C2AE" AutomationProperties.Name="Gemini API 密钥"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,5,0">
+                <Border Height="16" Width="1" Margin="0,0,4,0" Background="#DAE5E3"/>
+                <Button x:Name="Test" Content="测试连接" Style="{StaticResource Link}" VerticalAlignment="Center" ToolTip="查询模型信息，不生成译文，不消耗翻译 Token"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Grid Margin="0,19,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.55*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="翻译模型" FontWeight="DemiBold" Margin="0,0,0,9"/>
+              <ComboBox x:Name="Model" IsEditable="True" IsTextSearchEnabled="False" TextSearch.TextPath="Id" ToolTip="选择或输入模型 ID。价格为标准付费档美元 / 百万 Token" AutomationProperties.Name="翻译模型">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel MinWidth="206">
+                      <TextBlock Text="{Binding Choice}" FontWeight="DemiBold" FontSize="13.5"/>
+                      <TextBlock Text="{Binding Price}" Foreground="{StaticResource Muted}" Margin="0,3,0,0" FontSize="12.5"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="目标语言" FontWeight="DemiBold" Margin="0,0,0,9"/>
+              <ComboBox x:Name="Language" ToolTip="智能互译会把中文译为英文，其他语言译为简体中文" AutomationProperties.Name="目标语言"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock x:Name="Price" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,9,0,0" TextWrapping="Wrap"/>
+          <Border Background="#EFF8F5" CornerRadius="9" Padding="12,8,6,8" Margin="0,16,0,0">
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="本月估算" FontSize="13" Foreground="#486965" VerticalAlignment="Center"/>
+                <TextBlock x:Name="MonthCost" FontWeight="DemiBold" FontSize="15" Margin="10,0,0,0" Foreground="#006454" VerticalAlignment="Center"/>
+              </StackPanel>
+              <Button x:Name="Usage" HorizontalAlignment="Right" Style="{StaticResource Link}" Content="用量与费用  ›"/>
+            </Grid>
+          </Border>
+          <Border Height="1" Background="{StaticResource Rule}" Margin="0,21,0,18"/>
+          <Grid>
+            <StackPanel>
+              <TextBlock Text="划词后右键翻译" FontWeight="DemiBold" FontSize="15"/>
+              <TextBlock Text="选中文字后点右键翻译，Shift + 右键打开原菜单" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,5,0,0"/>
+            </StackPanel>
+            <CheckBox x:Name="RightClick" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="划词后右键翻译"/>
+          </Grid>
+          <Grid Margin="0,21,0,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Style="{StaticResource LineIcon}" Stroke="#49726E" Data="M7,3 Q10,3 10,5 V15 Q10,17 7,17 M13,3 Q10,3 10,5 M13,17 Q10,17 10,15 M6,6 H3 V14 H6 M14,6 H17 V14 H14"/>
+              <TextBlock Text="取词翻译" VerticalAlignment="Center" Margin="9,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" x:Name="SelectKeys" HorizontalAlignment="Right"/>
+          </Grid>
+          <Grid Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Style="{StaticResource LineIcon}" Stroke="#49726E" Data="M7,3 H4 Q2.5,3 2.5,4.5 V7 M13,3 H16 Q17.5,3 17.5,4.5 V7 M2.5,13 V15.5 Q2.5,17 4,17 H7 M17.5,13 V15.5 Q17.5,17 16,17 H13 M6.5,10 H13.5"/>
+              <TextBlock Text="截图翻译" VerticalAlignment="Center" Margin="9,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" x:Name="ShotKeys" HorizontalAlignment="Right"/>
+          </Grid>
+          <TextBlock x:Name="Status" Visibility="Collapsed" FontSize="13" TextWrapping="Wrap" Margin="0,17,0,0"/>
+          <Button x:Name="Save" Style="{StaticResource Primary}" Margin="0,22,0,0" Content="保存并在后台运行" IsDefault="True"/>
+          <Grid Margin="0,13,0,0">
+            <StackPanel x:Name="Privacy" Orientation="Horizontal" HorizontalAlignment="Center">
+              <Path Style="{StaticResource LineIcon}" Width="16" Height="16" Stroke="#748884" StrokeThickness="1.2"
+                Data="M4,7 H12 Q13,7 13,8 V13 Q13,14 12,14 H4 Q3,14 3,13 V8 Q3,7 4,7 M5,7 V5 A3,3 0 0 1 11,5 V7 M8,10 V11"/>
+              <TextBlock Text="密钥仅在本机加密保存" Foreground="#6B817E" FontSize="12" Margin="5,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button x:Name="Clear" Content="清除密钥" Visibility="Collapsed" Style="{StaticResource Quiet}" HorizontalAlignment="Right" Margin="0,-4,-7,-4" FontSize="12"/>
+          </Grid>
+        </StackPanel>
+        <StackPanel x:Name="UsagePanel" Margin="28,0,28,24" Visibility="Collapsed">
+          <Grid>
+            <Button x:Name="Back" Style="{StaticResource Icon}" HorizontalAlignment="Left" Margin="-6,0,0,0" ToolTip="返回设置" AutomationProperties.Name="返回设置">
+              <Path Style="{StaticResource LineIcon}" Data="M11,4 L5,10 L11,16 M5,10 H17"/>
+            </Button>
+            <TextBlock Text="用量与费用" Margin="30,0,0,0" VerticalAlignment="Center" FontWeight="DemiBold" FontSize="18"/>
+            <ComboBox x:Name="Period" Width="100" HorizontalAlignment="Right" AutomationProperties.Name="统计时段"/>
+          </Grid>
+          <Border Background="#EFF8F5" CornerRadius="12" Margin="0,17,0,0" Padding="18,15">
+            <StackPanel>
+              <TextBlock Text="本机轻译估算费用 · USD" Foreground="#486965" FontSize="13"/>
+              <TextBlock x:Name="TotalCost" FontSize="28" FontWeight="DemiBold" Foreground="#006454" Margin="0,3,0,0"/>
+              <TextBlock x:Name="TokenTotals" TextWrapping="Wrap" FontSize="13" Foreground="#486965" Margin="0,7,0,0"/>
+            </StackPanel>
+          </Border>
+          <TextBlock x:Name="StorageWarning" Visibility="Collapsed" FontSize="12.5" Foreground="#915127" TextWrapping="Wrap" Margin="0,12,0,0"/>
+          <StackPanel x:Name="Details" Margin="0,18,0,0"/>
+          <TextBlock Text="模型单价" FontWeight="DemiBold" Margin="0,19,0,0"/>
+          <TextBlock Text="标准付费档 · 美元 / 百万 Token · 输出含思考" Foreground="{StaticResource Muted}" FontSize="12.5" Margin="0,5,0,0"/>
+          <StackPanel x:Name="Rates" Margin="0,8,0,0"/>
+          <Border Height="1" Background="{StaticResource Rule}" Margin="0,16,0,13"/>
+          <TextBlock Text="只统计本机升级后的请求，按标准价估算，未抵扣免费额度和优惠。历史支出与实际扣费请查看 Google 账单。" TextWrapping="Wrap" TextBlock.LineHeight="20" Foreground="{StaticResource Muted}" FontSize="12.5"/>
+          <Grid Margin="-6,11,-6,0">
+            <Button x:Name="OfficialRates" Style="{StaticResource Quiet}" HorizontalAlignment="Left" Content="官方定价 ↗"/>
+            <Button x:Name="Spend" Style="{StaticResource Link}" HorizontalAlignment="Right" Content="查看 Google 实际支出 ↗" ToolTip="在浏览器中打开 Google AI Studio 的 Spend 页面"/>
+          </Grid>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+</Window>

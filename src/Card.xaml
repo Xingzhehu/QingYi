@@ -1,0 +1,57 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="轻译 · 翻译" Style="{StaticResource Shell}" AllowsTransparency="True" ShowActivated="False" Topmost="True" ShowInTaskbar="False" Width="424" WindowStartupLocation="Manual">
+ <Border Style="{StaticResource Sheet}" CornerRadius="15" x:Name="Card">
+   <StackPanel Margin="19,12,19,12">
+     <Grid x:Name="Bar" Background="Transparent" Margin="0,0,-6,0">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Image Source="{StaticResource Mark}" Width="22" Height="22"/>
+         <TextBlock x:Name="Mode" FontWeight="DemiBold" VerticalAlignment="Center" Margin="9,0,0,0"/>
+         <Border Background="#DDE7E5" Width="1" Height="12" Margin="11,0"/>
+         <TextBlock x:Name="Target" FontSize="12" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+         <Button x:Name="Pin" Style="{StaticResource Icon}" ToolTip="固定窗口" AutomationProperties.Name="固定窗口">
+           <Path Style="{StaticResource LineIcon}" Data="M10,3 L17,10 M11,4 L7,8 L4,8 L3,9 L11,17 L12,16 L12,13 L16,9 M7,13 L3,17"/>
+         </Button>
+         <Button x:Name="Close" Style="{StaticResource Icon}" ToolTip="关闭" AutomationProperties.Name="关闭">
+           <Path Style="{StaticResource LineIcon}" Data="M5,5 L15,15 M15,5 L5,15"/>
+         </Button>
+       </StackPanel>
+     </Grid>
+     <StackPanel x:Name="Input" Margin="0,13,0,0">
+       <TextBlock x:Name="Original" Foreground="#607479" FontSize="14" LineHeight="21" MaxHeight="64" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+       <Image x:Name="Picture" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="78" RenderOptions.BitmapScalingMode="HighQuality"/>
+       <Border Height="1" Background="{StaticResource Rule}" Margin="0,14,0,0"/>
+     </StackPanel>
+     <StackPanel x:Name="Busy" Margin="0,17,0,2">
+       <TextBlock Text="正在翻译…" Foreground="{StaticResource Jade}" FontSize="14"/>
+       <ProgressBar Height="2" BorderThickness="0" Margin="0,13,0,0" Background="#EDF6F4" Foreground="#34B69E" IsIndeterminate="True"/>
+     </StackPanel>
+     <TextBox x:Name="Result" IsReadOnly="True" IsUndoEnabled="False" VerticalScrollBarVisibility="Auto" MaxHeight="270" TextWrapping="Wrap"
+       Background="Transparent" BorderThickness="0" Foreground="{StaticResource Ink}" FontSize="17" TextBlock.LineHeight="27"
+       Margin="-2,13,-2,0" Padding="0" SelectionBrush="#43BCA3" AutomationProperties.Name="译文"/>
+     <TextBlock x:Name="Problem" Margin="0,15,0,1" TextWrapping="Wrap" Foreground="#A04E2D" FontSize="14" LineHeight="22"/>
+     <Grid Margin="0,13,-4,0">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Path Fill="{StaticResource Jade}" Width="14" Height="14" Data="M7,0 Q7.6,6.4 14,7 Q7.6,7.6 7,14 Q6.4,7.6 0,7 Q6.4,6.4 7,0Z"/>
+         <TextBlock x:Name="RequestModel" Text="Gemini" MaxWidth="136" TextTrimming="CharacterEllipsis" Foreground="#647B78" Margin="5,0,0,1" FontSize="12.5"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+         <Button x:Name="Preferences" Style="{StaticResource Icon}" ToolTip="翻译设置" AutomationProperties.Name="翻译设置">
+           <Path Style="{StaticResource LineIcon}" Data="M3,6 H6 M10,6 H17 M3,14 H10 M14,14 H17 M6,6 A2,2 0 1 0 10,6 A2,2 0 1 0 6,6 M10,14 A2,2 0 1 0 14,14 A2,2 0 1 0 10,14"/>
+         </Button>
+         <Button x:Name="Retry" Style="{StaticResource Icon}" ToolTip="重新翻译" AutomationProperties.Name="重新翻译">
+           <Path Style="{StaticResource LineIcon}" Data="M16.5,7 A7,7 0 1 0 16.5,13 M16.5,3 V7 H12.5"/>
+         </Button>
+         <Button x:Name="Paste" Style="{StaticResource Link}" Content="翻译剪贴板" ToolTip="将刚刚复制的文字发送至 Gemini"/>
+         <Button x:Name="Copy" Style="{StaticResource Link}" Margin="7,0,0,0" Background="#EAF7F3" Padding="10,5">
+           <StackPanel Orientation="Horizontal">
+             <Path Style="{StaticResource LineIcon}" StrokeThickness="1.35" Data="M6,8 Q6,6 8,6 H15 Q17,6 17,8 V15 Q17,17 15,17 H8 Q6,17 6,15 Z M3,13 V5 Q3,3 5,3 H13"/>
+             <TextBlock x:Name="CopyLabel" Text="复制译文" Margin="4,0,0,0" VerticalAlignment="Center"/>
+           </StackPanel>
+         </Button>
+       </StackPanel>
+     </Grid>
+   </StackPanel>
+ </Border>
+</Window>

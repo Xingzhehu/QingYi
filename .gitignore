@@ -1,0 +1,14 @@
+build/
+*.exe
+*.bin
+*.lnk
+.qingyi/
+usage.json
+usage.json.*
+settings.bin.*
+.env
+.env.*
+*.tmp
+*.log
+*.pdb
+.vs/
